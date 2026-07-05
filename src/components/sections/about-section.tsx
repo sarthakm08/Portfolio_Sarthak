@@ -5,10 +5,10 @@ import { motion } from "framer-motion";
 import { Sparkles, Brain, Code, Palette, Rocket, Target, Music, Award, Laptop } from "lucide-react";
 
 const interests = [
-  { icon: Music, label: "Music & Acoustic Composition", color: "from-purple-500 to-indigo-500" },
-  { icon: Palette, label: "Digital Art & Album Designing", color: "from-pink-500 to-rose-500" },
+  { icon: Music, label: "Music & Acoustic Composition", color: "from-blue-600 to-indigo-600" },
+  { icon: Palette, label: "Digital Art & Album Designing", color: "from-indigo-500 to-cyan-500" },
   { icon: Code, label: "Full-Stack Web Technologies", color: "from-blue-500 to-cyan-500" },
-  { icon: Brain, label: "Artificial Intelligence & LLMs", color: "from-amber-500 to-orange-500" },
+  { icon: Brain, label: "Artificial Intelligence & LLMs", color: "from-slate-600 to-blue-600" },
 ];
 
 const timelineEvents = [
@@ -49,9 +49,9 @@ export function AboutSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 rounded-full border border-purple-500/30 bg-purple-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-purple-300 backdrop-blur-md"
+            className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-300 backdrop-blur-md"
           >
-            <Sparkles className="h-3.5 w-3.5 text-purple-400" />
+            <Sparkles className="h-3.5 w-3.5 text-cyan-400" />
             <span>Discover My Journey</span>
           </motion.div>
 
@@ -88,25 +88,25 @@ export function AboutSection() {
           >
             <div>
               <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-tr from-purple-600 to-blue-600 shadow-lg shadow-purple-500/30">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 shadow-lg shadow-blue-500/30">
                   <Laptop className="h-6 w-6 text-white" />
                 </div>
                 <div>
                   <h3 className="font-display text-xl font-bold text-white">AI & ML Specialist</h3>
-                  <p className="text-xs font-medium text-purple-400">Acropolis Institute of Technology and Research</p>
+                  <p className="text-xs font-medium text-blue-400">Acropolis Institute of Technology and Research</p>
                 </div>
               </div>
 
               <div className="mt-6 space-y-4 text-slate-300 leading-relaxed text-sm sm:text-base">
                 <p>
                   I am a second-year undergraduate Computer Science Engineering student specializing in{" "}
-                  <strong className="text-white font-semibold">Artificial Intelligence & Machine Learning</strong>, currently in my 4th Semester and expected to graduate in <strong className="text-purple-400">2028</strong>.
+                  <strong className="text-white font-semibold">Artificial Intelligence & Machine Learning</strong>, currently in my 4th Semester and expected to graduate in <strong className="text-blue-400">2028</strong>.
                 </p>
                 <p>
                   My multidisciplinary background allows me to merge technical algorithmic precision with artistic creativity. Whether I am fine-tuning LLM prompts, integrating the Gemini API, or designing an interactive glassmorphic interface, I strive for perfection in every pixel and line of code.
                 </p>
                 <p>
-                  I thrive on solving complex problems at the intersection of <strong className="text-cyan-400">Web Development</strong>, <strong className="text-pink-400">UI/UX Design</strong>, and <strong className="text-blue-400">Creative Technologies</strong>.
+                  I thrive on solving complex problems at the intersection of <strong className="text-cyan-400">Web Development</strong>, <strong className="text-indigo-400">UI/UX Design</strong>, and <strong className="text-blue-400">Creative Technologies</strong>.
                 </p>
               </div>
             </div>
@@ -116,7 +116,7 @@ export function AboutSection() {
               {["Graphic Design", "Web Development", "UI/UX Design", "Artificial Intelligence", "Creative Tech"].map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full bg-white/5 border border-white/10 px-3.5 py-1 text-xs font-medium text-slate-300 transition-colors hover:border-purple-500 hover:text-white"
+                  className="rounded-full bg-white/5 border border-white/10 px-3.5 py-1 text-xs font-medium text-slate-300 transition-colors hover:border-blue-500 hover:text-white"
                 >
                   #{tag}
                 </span>
@@ -130,20 +130,20 @@ export function AboutSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="glass-card glass-card-hover rounded-3xl p-8 lg:col-span-5 flex flex-col justify-between bg-gradient-to-b from-purple-950/20 to-transparent border border-purple-500/20"
+            className="glass-card glass-card-hover rounded-3xl p-8 lg:col-span-5 flex flex-col justify-between bg-gradient-to-b from-blue-950/20 to-transparent border border-blue-500/20"
           >
             <div>
               <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-tr from-pink-500 to-purple-600 shadow-lg shadow-pink-500/30">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-tr from-blue-600 to-cyan-500 shadow-lg shadow-blue-500/30">
                   <Target className="h-6 w-6 text-white" />
                 </div>
                 <div>
                   <h3 className="font-display text-xl font-bold text-white">Career Vision</h3>
-                  <p className="text-xs font-medium text-pink-400">Future-Oriented Ambition</p>
+                  <p className="text-xs font-medium text-cyan-400">Future-Oriented Ambition</p>
                 </div>
               </div>
 
-              <blockquote className="mt-6 border-l-2 border-purple-500 pl-4 italic text-slate-300 text-sm sm:text-base leading-relaxed">
+              <blockquote className="mt-6 border-l-2 border-blue-500 pl-4 italic text-slate-300 text-sm sm:text-base leading-relaxed">
                 &ldquo;To build innovative AI technologies and establish a successful manufacturing business while creating impactful digital products that empower businesses and elevate human creativity.&rdquo;
               </blockquote>
 
@@ -185,7 +185,7 @@ export function AboutSection() {
             viewport={{ once: true }}
             className="flex flex-col items-center text-center mb-12"
           >
-            <span className="text-xs font-semibold uppercase tracking-widest text-purple-400">
+            <span className="text-xs font-semibold uppercase tracking-widest text-blue-400">
               Milestones & Growth
             </span>
             <h3 className="font-display text-2xl font-bold text-white sm:text-3xl mt-1">
@@ -204,13 +204,13 @@ export function AboutSection() {
                 className="relative group"
               >
                 {/* Timeline Node Ring */}
-                <div className="absolute -left-[31px] sm:-left-[47px] top-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-[#050816] border-2 border-purple-500 shadow-[0_0_12px_rgba(139,92,246,0.8)] transition-transform duration-300 group-hover:scale-125">
+                <div className="absolute -left-[31px] sm:-left-[47px] top-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-[#050816] border-2 border-blue-500 shadow-[0_0_12px_rgba(59,130,246,0.8)] transition-transform duration-300 group-hover:scale-125">
                   <div className="h-2 w-2 rounded-full bg-cyan-400" />
                 </div>
 
-                <div className="glass-card glass-card-hover rounded-2xl p-6 border border-white/10 transition-all duration-300 group-hover:border-purple-500/40">
+                <div className="glass-card glass-card-hover rounded-2xl p-6 border border-white/10 transition-all duration-300 group-hover:border-blue-500/40">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="rounded-full bg-purple-500/20 border border-purple-500/30 px-3 py-1 text-xs font-bold text-purple-300">
+                    <span className="rounded-full bg-blue-500/20 border border-blue-500/30 px-3 py-1 text-xs font-bold text-blue-300">
                       {event.year}
                     </span>
                     <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
@@ -218,7 +218,7 @@ export function AboutSection() {
                     </span>
                   </div>
 
-                  <h4 className="mt-3 font-display text-lg font-bold text-white group-hover:text-purple-300 transition-colors">
+                  <h4 className="mt-3 font-display text-lg font-bold text-white group-hover:text-blue-300 transition-colors">
                     {event.title}
                   </h4>
                   <p className="text-xs font-medium text-cyan-400">{event.institution}</p>

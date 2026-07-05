@@ -68,13 +68,13 @@ export function CustomCursor() {
           y: glowY,
           translateX: "-50%",
           translateY: "-50%",
-          background: "radial-gradient(circle, rgba(139, 92, 246, 0.8) 0%, rgba(59, 130, 246, 0.6) 50%, rgba(6, 182, 212, 0) 70%)",
+          background: "radial-gradient(circle, rgba(59, 130, 246, 0.8) 0%, rgba(99, 102, 241, 0.6) 50%, rgba(6, 182, 212, 0) 70%)",
         }}
       />
 
       {/* Outer Ring */}
       <motion.div
-        className="pointer-events-none fixed top-0 left-0 z-50 flex items-center justify-center rounded-full border border-purple-500/50 transition-colors duration-300 hidden md:flex"
+        className="pointer-events-none fixed top-0 left-0 z-50 flex items-center justify-center rounded-full border border-blue-500/50 transition-colors duration-300 hidden md:flex"
         style={{
           x: cursorX,
           y: cursorY,
@@ -82,8 +82,8 @@ export function CustomCursor() {
           translateY: "-50%",
           width: isHovered ? 48 : 32,
           height: isHovered ? 48 : 32,
-          backgroundColor: isHovered ? "rgba(139, 92, 246, 0.15)" : "transparent",
-          borderColor: isHovered ? "rgba(139, 92, 246, 0.8)" : "rgba(255, 255, 255, 0.3)",
+          backgroundColor: isHovered ? "rgba(59, 130, 246, 0.15)" : "transparent",
+          borderColor: isHovered ? "rgba(59, 130, 246, 0.8)" : "rgba(255, 255, 255, 0.3)",
         }}
       />
 

@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Code2, Github, Linkedin, Mail, Heart, ArrowUp } from "lucide-react";
+import { Code2, Mail, Heart, ArrowUp } from "lucide-react";
+import { GitHubIcon, LinkedInIcon } from "@/components/ui/social-icons";
 
 export function Footer() {
   const scrollToTop = () => {
@@ -18,7 +19,7 @@ export function Footer() {
               href="#home"
               className="interactive flex items-center gap-2 text-2xl font-bold tracking-tight text-white"
             >
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-tr from-purple-600 to-blue-500 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 shadow-[0_0_15px_rgba(59,130,246,0.4)]">
                 <Code2 className="h-5 w-5 text-white" />
               </div>
               <span className="font-display tracking-wider">
@@ -40,10 +41,10 @@ export function Footer() {
                 href="https://github.com/sarthakm08"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="interactive flex h-10 w-10 items-center justify-center rounded-full bg-white/5 border border-white/10 text-slate-300 transition-all duration-300 hover:scale-110 hover:bg-purple-600 hover:border-purple-500 hover:text-white hover:shadow-[0_0_20px_rgba(139,92,246,0.5)]"
+                className="interactive flex h-10 w-10 items-center justify-center rounded-full bg-white/5 border border-white/10 text-slate-300 transition-all duration-300 hover:scale-110 hover:bg-blue-600 hover:border-blue-500 hover:text-white hover:shadow-[0_0_20px_rgba(59,130,246,0.5)]"
                 aria-label="GitHub"
               >
-                <Github className="h-5 w-5" />
+                <GitHubIcon className="h-5 w-5" />
               </a>
               <a
                 href="https://www.linkedin.com/in/sarthak-malviya-6ab2aa321"
@@ -52,7 +53,7 @@ export function Footer() {
                 className="interactive flex h-10 w-10 items-center justify-center rounded-full bg-white/5 border border-white/10 text-slate-300 transition-all duration-300 hover:scale-110 hover:bg-blue-600 hover:border-blue-500 hover:text-white hover:shadow-[0_0_20px_rgba(59,130,246,0.5)]"
                 aria-label="LinkedIn"
               >
-                <Linkedin className="h-5 w-5" />
+                <LinkedInIcon className="h-5 w-5" />
               </a>
               <a
                 href="mailto:sarthakmalviya6577@gmail.com"
@@ -74,7 +75,7 @@ export function Footer() {
           
           <p className="flex items-center gap-1.5 font-medium text-slate-300">
             <span>Built with</span>
-            <Heart className="h-3.5 w-3.5 fill-pink-500 text-pink-500 animate-pulse" />
+            <Heart className="h-3.5 w-3.5 fill-cyan-400 text-cyan-400 animate-pulse" />
             <span>using Next.js + React + Tailwind CSS</span>
           </p>
 

@@ -2,14 +2,40 @@
 
 import React, { useEffect, useState, useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { Trophy, Users, Award, Cpu, Clock, Sparkles } from "lucide-react";
+import { Sparkles, Infinity as InfinityIcon, Code2, Award, GraduationCap } from "lucide-react";
 
-const stats = [
-  { label: "Projects Completed", value: 15, suffix: "+", icon: Trophy, color: "from-purple-500 to-indigo-500" },
-  { label: "Clients Served", value: 10, suffix: "+", icon: Users, color: "from-blue-500 to-cyan-500" },
-  { label: "Hackathons Participated", value: 5, suffix: "+", icon: Award, color: "from-pink-500 to-rose-500" },
-  { label: "Technologies Learned", value: 20, suffix: "+", icon: Cpu, color: "from-amber-500 to-orange-500" },
-  { label: "Years of Learning", value: 3, suffix: "+", icon: Clock, color: "from-cyan-500 to-teal-500" },
+const celestialStats = [
+  {
+    valueDisplay: "∞",
+    isCounter: false,
+    label: "CURIOSITY",
+    sublabel: "Never stops learning & building",
+    icon: InfinityIcon,
+  },
+  {
+    target: 3,
+    suffix: "+",
+    isCounter: true,
+    label: "PROJECTS BUILT",
+    sublabel: "Across AI, ML, Web & Design",
+    icon: Code2,
+  },
+  {
+    target: 4,
+    suffix: "+",
+    isCounter: true,
+    label: "CERTIFICATIONS",
+    sublabel: "In AI, ML, & C++ Programming",
+    icon: Award,
+  },
+  {
+    valueDisplay: "6.5",
+    suffix: "",
+    isCounter: false,
+    label: "ACADEMIC CGPA",
+    sublabel: "B.Tech CSE (AI & ML) at AITR",
+    icon: GraduationCap,
+  },
 ];
 
 function Counter({ target, suffix }: { target: number; suffix: string }) {
@@ -21,7 +47,7 @@ function Counter({ target, suffix }: { target: number; suffix: string }) {
     if (!isInView) return;
 
     let start = 0;
-    const duration = 2000; // 2 seconds
+    const duration = 2000;
     const incrementTime = 30;
     const steps = duration / incrementTime;
     const increment = target / steps;
@@ -40,62 +66,83 @@ function Counter({ target, suffix }: { target: number; suffix: string }) {
   }, [isInView, target]);
 
   return (
-    <span ref={ref} className="font-display text-4xl font-extrabold text-white sm:text-5xl lg:text-6xl">
+    <span ref={ref} className="font-cinzel text-4xl font-extrabold text-[#D4AF37] sm:text-5xl lg:text-6xl drop-shadow-[0_0_15px_rgba(212,175,55,0.4)]">
       {count}
-      <span className="text-gradient-purple-blue">{suffix}</span>
+      <span className="text-[#F3E5AB]">{suffix}</span>
     </span>
   );
 }
 
 export function StatsSection() {
   return (
-    <section className="relative w-full py-20 px-6 overflow-hidden bg-gradient-to-r from-[#050816] via-[#0F172A] to-[#050816] border-y border-white/10">
-      <div className="mx-auto max-w-6xl">
-        <div className="flex flex-col items-center text-center mb-14">
+    <section className="relative w-full py-20 px-6 overflow-hidden bg-[#05070B] border-y border-[#D4AF37]/20">
+      {/* Background Glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-96 w-full max-w-4xl bg-[#D4AF37]/5 blur-[150px] pointer-events-none" />
+
+      <div className="mx-auto max-w-6xl relative z-10">
+        <div className="flex flex-col items-center text-center mb-16">
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2 rounded-full border border-purple-500/30 bg-purple-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-purple-300"
+            className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/40 bg-[#D4AF37]/10 px-4 py-1.5 text-xs font-cinzel font-semibold uppercase tracking-widest text-[#D4AF37]"
           >
-            <Sparkles className="h-3.5 w-3.5 text-purple-400" />
-            <span>Impact & Metrics</span>
+            <Sparkles className="h-3.5 w-3.5 text-[#D4AF37]" />
+            <span>— KEY NUMBERS —</span>
           </motion.div>
           <motion.h2
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="mt-3 font-display text-2xl font-bold text-white sm:text-4xl"
+            className="mt-3 font-cinzel text-3xl font-bold tracking-wider text-white sm:text-4xl lg:text-5xl"
           >
-            By The <span className="text-gradient-purple-blue">Numbers</span>
+            KEY <span className="text-gradient-gold">NUMBERS</span>
           </motion.h2>
         </div>
 
-        <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">
-          {stats.map((stat, idx) => {
+        {/* 4 Square Celestial Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {celestialStats.map((stat, idx) => {
             const IconComponent = stat.icon;
             return (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
                 whileHover={{ y: -6 }}
-                className={`glass-card rounded-3xl p-6 text-center border border-white/10 flex flex-col items-center justify-center gap-3 transition-all duration-300 hover:border-purple-500/40 ${
-                  idx === 4 ? "col-span-2 sm:col-span-1" : ""
-                }`}
+                className="group relative rounded-2xl bg-[#0F1218]/80 backdrop-blur-xl p-8 text-center border border-[#D4AF37]/20 flex flex-col items-center justify-between gap-4 transition-all duration-300 hover:border-[#D4AF37]/60 hover:bg-[#151922] hover:shadow-[0_10px_30px_rgba(212,175,55,0.15)] min-h-[220px]"
               >
-                <div className={`flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-tr ${stat.color} shadow-lg shadow-purple-500/20`}>
-                  <IconComponent className="h-6 w-6 text-white" />
+                {/* Subtle Gold Corner Accent */}
+                <div className="absolute top-0 right-0 h-8 w-8 overflow-hidden pointer-events-none">
+                  <div className="absolute -top-4 -right-4 h-8 w-8 rotate-45 bg-[#D4AF37]/20 group-hover:bg-[#D4AF37]/50 transition-colors" />
                 </div>
-                <div className="mt-2">
-                  <Counter target={stat.value} suffix={stat.suffix} />
+
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-[#D4AF37] group-hover:scale-110 group-hover:bg-[#D4AF37]/20 transition-all">
+                  <IconComponent className="h-6 w-6" />
                 </div>
-                <span className="text-xs sm:text-sm font-semibold text-slate-400 uppercase tracking-wider">
-                  {stat.label}
-                </span>
+
+                <div className="my-1">
+                  {stat.isCounter && stat.target ? (
+                    <Counter target={stat.target} suffix={stat.suffix || ""} />
+                  ) : (
+                    <span className="font-cinzel text-4xl font-extrabold text-[#D4AF37] sm:text-5xl lg:text-6xl drop-shadow-[0_0_15px_rgba(212,175,55,0.4)]">
+                      {stat.valueDisplay}
+                      {stat.suffix && <span className="text-2xl sm:text-3xl text-[#F3E5AB] ml-1 font-semibold">{stat.suffix}</span>}
+                    </span>
+                  )}
+                </div>
+
+                <div>
+                  <h3 className="text-xs sm:text-sm font-cinzel font-bold text-white uppercase tracking-widest">
+                    {stat.label}
+                  </h3>
+                  <p className="mt-1 text-xs text-slate-400 font-inter">
+                    {stat.sublabel}
+                  </p>
+                </div>
               </motion.div>
             );
           })}

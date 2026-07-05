@@ -1,65 +1,46 @@
-import Image from "next/image";
+import React from "react";
+import { Navbar } from "@/components/layout/navbar";
+import { HeroSection } from "@/components/sections/hero-section";
+import { StatsSection } from "@/components/sections/stats-section";
+import { SkillsSection } from "@/components/sections/skills-section";
+import { ProjectsSection } from "@/components/sections/projects-section";
+import { ExperienceSection } from "@/components/sections/experience-section";
+import { CertificationsSection } from "@/components/sections/certifications-section";
+import { ContactSection } from "@/components/sections/contact-section";
+import { AIChatbotWidget } from "@/components/ui/ai-chatbot-widget";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <div className="relative min-h-screen w-full flex flex-col bg-[#05070B] text-white selection:bg-[#D4AF37] selection:text-[#05070B] font-inter">
+      {/* Floating Celestial Gold Navigation */}
+      <Navbar />
+
+      {/* Main Celestial Chapters */}
+      <main className="flex-1 w-full">
+        {/* Chapter I: Celestial Hero & Cycling Roles */}
+        <HeroSection />
+
+        {/* Chapter II: Impact & Metrics (By The Numbers) */}
+        <StatsSection />
+
+        {/* Chapter III: Technical Mastery (The Skill Tree) */}
+        <SkillsSection />
+
+        {/* Chapter IV: Realm Select (Featured Projects & GitHub Activity) */}
+        <ProjectsSection />
+
+        {/* Chapter V: Historical Chronicles (Experience & Academic Timeline) */}
+        <ExperienceSection />
+
+        {/* Chapter VI: Credential Codex (Verified Certificates & Licenses) */}
+        <CertificationsSection />
+
+        {/* Chapter VII: Direct Communicator (Initiate Transmission & Coordinates) */}
+        <ContactSection />
       </main>
+
+      {/* Interactive Celestial Assistant Widget */}
+      <AIChatbotWidget />
     </div>
   );
 }

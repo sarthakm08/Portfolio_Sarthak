@@ -2,59 +2,83 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Briefcase, Sparkles, Code2, Palette, Calendar, CheckCircle2, Trophy, Music } from "lucide-react";
+import { Briefcase, Sparkles, Code2, Palette, GraduationCap, Calendar, CheckCircle2, Trophy, Award } from "lucide-react";
 
-const experiences = [
+const chronicles = [
   {
-    role: "Freelance Graphic Designer & Brand Specialist",
-    company: "Independent & Commercial Clients",
-    period: "2023 – Present",
-    type: "Freelance / Commercial",
-    icon: Palette,
-    gradient: "from-pink-600 via-purple-600 to-indigo-600",
-    glow: "rgba(236, 72, 153, 0.3)",
-    summary:
-      "Designed high-impact visual identities and commercial artwork for independent music artists, local enterprises, and digital brands.",
+    role: "AI Engineer & Open Source Developer",
+    organization: "Smart India Hackathon (SIH) & Summer of Code",
+    period: "2024 – Present",
+    type: "ENGINEERING & HACKATHONS",
+    icon: Code2,
+    summary: "Engineered intelligent autonomous web applications and collaborated in competitive national hackathons and open-source programs.",
     highlights: [
-      "Music Album Covers & Spotify Album Artwork",
-      "Custom Logo Design & Modern Typography Systems",
-      "Full Brand Identity & Marketing Collateral Design",
-      "Social Media Campaign Graphics & Motion Layouts",
+      "Architected MediBuddy: AI Healthcare Platform with diagnostic X-Ray analysis & Gemini LLM",
+      "Developed COCOMO Cost Estimator: Algorithmic software project estimation & PDF generator",
+      "Collaborated in agile open-source workflows during Summer of Code",
+      "Integrated complex third-party AI APIs and optimized responsive glassmorphic interfaces",
     ],
   },
   {
-    role: "Student AI / Software Developer",
-    company: "Smart India Hackathon (SIH) & Summer of Code",
-    period: "2024 – Present",
-    type: "Hackathon / Open Source",
-    icon: Code2,
-    gradient: "from-blue-600 via-cyan-600 to-teal-500",
-    glow: "rgba(6, 182, 212, 0.3)",
-    summary:
-      "Engineered intelligent AI-powered web applications and participated in prestigious national hackathons and open-source programs.",
+    role: "Freelance Graphic Designer & UI/UX Specialist",
+    organization: "Commercial Clients & Independent Music Artists",
+    period: "2023 – Present",
+    type: "COMMERCIAL & DESIGN",
+    icon: Palette,
+    summary: "Designed high-impact visual identities, custom typography systems, and commercial artwork for digital enterprises and creators.",
     highlights: [
-      "Built MediBuddy: AI Healthcare Platform with X-Ray reading & Gemini LLM",
-      "Developed COCOMO Cost Estimator: Software project estimation & automated PDF reporting",
-      "Collaborated in agile open-source workflows during Summer of Code",
-      "Optimized frontend responsive designs and API integration pipelines",
+      "Crafted over 20+ Music Album Covers & Spotify Album Artworks with modern aesthetics",
+      "Designed full brand identity guidelines, logo marks, and typography design tokens",
+      "Prototyped high-fidelity web application interfaces and interactive user flows in Figma",
+      "Created dynamic social media marketing campaigns and motion graphic layouts",
+    ],
+  },
+  {
+    role: "B.Tech CSE (AI & Machine Learning)",
+    organization: "Acropolis Institute of Technology and Research",
+    period: "2024 – 2028",
+    type: "ACADEMIC EXCELLENCE",
+    icon: GraduationCap,
+    summary: "Pursuing a specialized Bachelor of Technology in Computer Science Engineering focusing on Artificial Intelligence and Machine Learning.",
+    highlights: [
+      "Current Academic Performance: 6.5 CGPA with distinction in core algorithms",
+      "Active participant in technical clubs, hackathons, and AI coding competitions",
+      "Coursework: Advanced Data Structures, Machine Learning, Deep Learning, Cloud Computing",
+      "Led student teams in developing full-stack web and AI research prototypes",
+    ],
+  },
+  {
+    role: "Foundational Studies & Higher Secondary",
+    organization: "Himalaya Academy Dewas",
+    period: "Year 2023",
+    type: "FOUNDATIONAL STUDIES",
+    icon: Award,
+    summary: "Completed rigorous senior secondary studies with a focus on Mathematics and Computer Science fundamentals.",
+    highlights: [
+      "Completed Higher Secondary Education in 2023 from Himalaya Academy Dewas",
+      "Achieved distinction in Mathematics and Computer Science fundamentals",
+      "Built early programming foundations in C++ and Object-Oriented Programming",
     ],
   },
 ];
 
 export function ExperienceSection() {
   return (
-    <section id="experience" className="relative w-full py-28 px-6 overflow-hidden">
-      <div className="mx-auto max-w-6xl">
+    <section id="experience" className="relative w-full py-28 px-6 overflow-hidden bg-[#05070B] border-t border-[#D4AF37]/20">
+      {/* Background Glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-96 w-full max-w-4xl bg-[#D4AF37]/5 blur-[160px] pointer-events-none" />
+
+      <div className="mx-auto max-w-5xl relative z-10">
         {/* Header */}
-        <div className="flex flex-col items-center text-center">
+        <div className="flex flex-col items-center text-center mb-20">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2 rounded-full border border-purple-500/30 bg-purple-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-purple-300 backdrop-blur-md"
+            className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/40 bg-[#D4AF37]/10 px-4 py-1.5 text-xs font-cinzel font-semibold uppercase tracking-widest text-[#D4AF37]"
           >
-            <Briefcase className="h-3.5 w-3.5 text-purple-400" />
-            <span>Professional Track Record</span>
+            <Sparkles className="h-3.5 w-3.5 text-[#D4AF37]" />
+            <span>— MY JOURNEY —</span>
           </motion.div>
 
           <motion.h2
@@ -62,9 +86,9 @@ export function ExperienceSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl"
+            className="mt-3 font-cinzel text-3xl font-bold tracking-wider text-white sm:text-5xl"
           >
-            Experience & <span className="text-gradient-purple-blue">Career Milestones</span>
+            MY <span className="text-gradient-gold">JOURNEY</span>
           </motion.h2>
 
           <motion.p
@@ -72,82 +96,85 @@ export function ExperienceSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="mt-4 max-w-2xl text-base text-slate-400 sm:text-lg"
+            className="mt-4 max-w-2xl text-sm sm:text-base text-slate-400 font-inter"
           >
-            A track record of delivering creative visual designs and building cutting-edge AI software solutions.
+            A chronological timeline tracing my evolution across Artificial Intelligence engineering, commercial graphic design, and academic milestones.
           </motion.p>
         </div>
 
-        {/* Experience Timeline Grid */}
-        <div className="mt-16 grid grid-cols-1 gap-8 lg:grid-cols-2">
-          {experiences.map((exp, idx) => {
-            const IconComponent = exp.icon;
-            return (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: idx * 0.2 }}
-                whileHover={{ y: -8 }}
-                className="glass-card group relative flex flex-col justify-between rounded-3xl p-8 border border-white/10 transition-all duration-500 hover:border-purple-500/40 overflow-hidden"
-              >
-                {/* Background ambient glow on hover */}
-                <div
-                  className="absolute -right-20 -top-20 h-64 w-64 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-40 pointer-events-none"
-                  style={{ background: exp.glow }}
-                />
+        {/* Vertical Timeline */}
+        <div className="relative">
+          {/* Vertical Glowing Line */}
+          <div className="absolute left-4 sm:left-1/2 top-4 bottom-4 -translate-x-1/2 w-0.5 bg-gradient-to-b from-[#D4AF37] via-[#D4AF37]/40 to-transparent" />
 
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
-                    <div className="flex items-center gap-4">
-                      <div className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-tr ${exp.gradient} shadow-lg transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6`}>
-                        <IconComponent className="h-7 w-7 text-white" />
-                      </div>
-                      <div>
-                        <span className="inline-block rounded-full bg-white/5 border border-white/10 px-3 py-0.5 text-[11px] font-bold text-cyan-300 mb-1">
-                          {exp.type}
+          <div className="space-y-12">
+            {chronicles.map((item, idx) => {
+              const IconComponent = item.icon;
+              const isEven = idx % 2 === 0;
+
+              return (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: idx * 0.15 }}
+                  className={`relative flex flex-col sm:flex-row items-start ${
+                    isEven ? "sm:flex-row-reverse" : ""
+                  }`}
+                >
+                  {/* Timeline Center Orb */}
+                  <div className="absolute left-4 sm:left-1/2 -translate-x-1/2 mt-1 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-[#0F1218] border-2 border-[#D4AF37] shadow-[0_0_15px_rgba(212,175,55,0.6)]">
+                    <IconComponent className="h-4 w-4 text-[#D4AF37]" />
+                  </div>
+
+                  {/* Content Box */}
+                  <div className={`w-full sm:w-1/2 pl-12 sm:pl-0 ${isEven ? "sm:pr-12 sm:text-right" : "sm:pl-12 sm:text-left"}`}>
+                    <div className="group rounded-3xl bg-[#0F1218]/80 backdrop-blur-xl p-6 sm:p-8 border border-[#D4AF37]/20 hover:border-[#D4AF37]/60 transition-all duration-500 shadow-xl">
+                      {/* Badge & Date */}
+                      <div className={`flex flex-wrap items-center gap-2 mb-3 ${isEven ? "sm:justify-end" : "sm:justify-start"}`}>
+                        <span className="rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/40 px-3 py-1 text-[11px] font-cinzel font-bold tracking-widest text-[#D4AF37]">
+                          {item.type}
                         </span>
-                        <h3 className="font-display text-xl font-bold text-white group-hover:text-purple-300 transition-colors">
-                          {exp.role}
-                        </h3>
-                        <p className="text-xs font-semibold text-slate-400 mt-0.5">{exp.company}</p>
+                        <span className="flex items-center gap-1.5 text-xs font-mono text-slate-400">
+                          <Calendar className="h-3.5 w-3.5 text-[#D4AF37]" />
+                          <span>{item.period}</span>
+                        </span>
+                      </div>
+
+                      {/* Title & Organization */}
+                      <h3 className="font-cinzel text-xl sm:text-2xl font-bold text-white group-hover:text-[#F3E5AB] transition-colors">
+                        {item.role}
+                      </h3>
+                      <div className="text-sm font-semibold text-[#D4AF37] mt-1 font-inter">
+                        {item.organization}
+                      </div>
+
+                      {/* Summary */}
+                      <p className="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed font-inter">
+                        {item.summary}
+                      </p>
+
+                      {/* Highlights */}
+                      <div className="mt-5 space-y-2 pt-4 border-t border-white/5">
+                        {item.highlights.map((point, hIdx) => (
+                          <div
+                            key={hIdx}
+                            className={`flex items-start gap-2 text-xs text-slate-300 ${
+                              isEven ? "sm:flex-row-reverse sm:text-right" : ""
+                            }`}
+                          >
+                            <CheckCircle2 className="h-3.5 w-3.5 text-[#D4AF37] shrink-0 mt-0.5" />
+                            <span>{point}</span>
+                          </div>
+                        ))}
                       </div>
                     </div>
-
-                    <div className="flex items-center gap-1.5 rounded-full bg-purple-500/10 border border-purple-500/20 px-3 py-1 text-xs font-bold text-purple-300">
-                      <Calendar className="h-3.5 w-3.5" />
-                      <span>{exp.period}</span>
-                    </div>
                   </div>
-
-                  <p className="mt-6 text-sm text-slate-300 leading-relaxed">
-                    {exp.summary}
-                  </p>
-
-                  <div className="mt-6 space-y-3">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                      Key Deliverables & Highlights:
-                    </h4>
-                    {exp.highlights.map((item, hIdx) => (
-                      <div key={hIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300">
-                        <CheckCircle2 className="h-4 w-4 shrink-0 text-cyan-400 mt-0.5" />
-                        <span>{item}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="mt-8 pt-6 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-purple-400 group-hover:text-cyan-300 transition-colors">
-                  <span className="flex items-center gap-1.5">
-                    <Trophy className="h-4 w-4" />
-                    <span>Proven Client & Hackathon Impact</span>
-                  </span>
-                  <Sparkles className="h-4 w-4 animate-pulse" />
-                </div>
-              </motion.div>
-            );
-          })}
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

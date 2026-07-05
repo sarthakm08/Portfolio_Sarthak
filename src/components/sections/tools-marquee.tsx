@@ -11,15 +11,15 @@ const toolsRow1 = [
   { name: "JavaScript", category: "Language", color: "text-yellow-400" },
   { name: "TypeScript", category: "Language", color: "text-blue-500" },
   { name: "Tailwind CSS", category: "Styling", color: "text-cyan-300" },
-  { name: "Google Gemini", category: "AI LLM", color: "text-purple-400" },
+  { name: "Google Gemini", category: "AI LLM", color: "text-blue-400" },
 ];
 
 const toolsRow2 = [
-  { name: "Figma", category: "UI/UX Design", color: "text-pink-400" },
+  { name: "Figma", category: "UI/UX Design", color: "text-indigo-400" },
   { name: "Adobe Photoshop", category: "Graphic Design", color: "text-blue-400" },
   { name: "Adobe Illustrator", category: "Vector Art", color: "text-orange-400" },
-  { name: "Canva", category: "Visual Layout", color: "text-purple-400" },
-  { name: "Premiere Pro", category: "Video Editing", color: "text-violet-400" },
+  { name: "Canva", category: "Visual Layout", color: "text-cyan-300" },
+  { name: "Premiere Pro", category: "Video Editing", color: "text-blue-400" },
   { name: "After Effects", category: "Motion FX", color: "text-indigo-400" },
   { name: "Git & GitHub", category: "Version Control", color: "text-slate-300" },
   { name: "Firebase & SQL", category: "Backend Dev", color: "text-amber-500" },
@@ -46,9 +46,9 @@ export function ToolsMarquee() {
           {[...toolsRow1, ...toolsRow1, ...toolsRow1].map((tool, idx) => (
             <div
               key={idx}
-              className="glass-card flex items-center gap-3 rounded-full border border-white/10 px-6 py-3 transition-transform hover:scale-105 hover:border-purple-500/50"
+              className="glass-card flex items-center gap-3 rounded-full border border-white/10 px-6 py-3 transition-transform hover:scale-105 hover:border-blue-500/50"
             >
-              <Sparkles className="h-4 w-4 text-purple-400" />
+              <Sparkles className="h-4 w-4 text-blue-400" />
               <span className={`font-display text-base font-bold ${tool.color}`}>{tool.name}</span>
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 bg-white/5 px-2 py-0.5 rounded-md">
                 {tool.category}

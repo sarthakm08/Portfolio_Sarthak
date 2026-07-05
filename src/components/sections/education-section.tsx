@@ -37,14 +37,14 @@ export function EducationSection() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mt-12 glass-card glass-card-hover relative overflow-hidden rounded-3xl p-8 md:p-12 border border-white/15 bg-gradient-to-r from-purple-950/20 via-[#0F172A]/60 to-blue-950/20 shadow-2xl"
+          className="mt-12 glass-card glass-card-hover relative overflow-hidden rounded-3xl p-8 md:p-12 border border-white/15 bg-gradient-to-r from-indigo-950/20 via-[#0F172A]/60 to-blue-950/20 shadow-2xl"
         >
           {/* Decorative Glowing Accent Blob */}
-          <div className="absolute -top-24 -right-24 h-64 w-64 rounded-full bg-purple-600/20 blur-3xl pointer-events-none animate-pulse" />
+          <div className="absolute -top-24 -right-24 h-64 w-64 rounded-full bg-blue-600/20 blur-3xl pointer-events-none animate-pulse" />
 
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-white/10 pb-8">
             <div className="flex items-start gap-4">
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-tr from-purple-600 to-blue-600 shadow-xl shadow-purple-500/30">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 shadow-xl shadow-blue-500/30">
                 <GraduationCap className="h-8 w-8 text-white" />
               </div>
               <div>
@@ -54,7 +54,7 @@ export function EducationSection() {
                 <h3 className="font-display text-2xl md:text-3xl font-bold text-white tracking-tight">
                   B.Tech Computer Science (AI & ML)
                 </h3>
-                <p className="mt-1 text-base md:text-lg font-medium text-purple-300 flex items-center gap-2">
+                <p className="mt-1 text-base md:text-lg font-medium text-blue-300 flex items-center gap-2">
                   <span>Acropolis Institute of Technology and Research</span>
                 </p>
               </div>
@@ -62,7 +62,7 @@ export function EducationSection() {
 
             <div className="flex flex-col sm:flex-row md:flex-col items-start md:items-end gap-2 bg-white/5 md:bg-transparent p-4 md:p-0 rounded-2xl border border-white/10 md:border-transparent">
               <div className="flex items-center gap-2 text-sm font-semibold text-white">
-                <Calendar className="h-4 w-4 text-purple-400" />
+                <Calendar className="h-4 w-4 text-blue-400" />
                 <span>2024 – 2028</span>
               </div>
               <div className="flex items-center gap-2 text-xs font-medium text-slate-400">
@@ -75,7 +75,7 @@ export function EducationSection() {
           {/* Current Standing & Key Focus Areas */}
           <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="rounded-2xl bg-white/5 border border-white/10 p-5 backdrop-blur-sm">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-purple-400 mb-2">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-400 mb-2">
                 <Award className="h-4 w-4" />
                 <span>Current Status</span>
               </div>
