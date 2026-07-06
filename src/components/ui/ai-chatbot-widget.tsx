@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Bot, X, Send, Sparkles, User, CornerDownLeft, Zap, ShieldCheck } from "lucide-react";
+import { Bot, X, Send, Sparkles, User, CornerDownLeft, Zap, ShieldCheck, MessageSquare } from "lucide-react";
 
 interface Message {
   id: string;
@@ -39,7 +39,7 @@ export function AIChatbotWidget() {
     {
       id: "1",
       sender: "bot",
-      text: "Greetings! I am Sarthak's Celestial AI Assistant. How may I guide your exploration of his technical and creative realm today?",
+      text: "Greetings! I am Sarthak's AI Assistant. How may I guide your exploration of his technical and creative realm today?",
       time: "Just now",
     },
   ]);
@@ -115,84 +115,81 @@ export function AIChatbotWidget() {
 
   return (
     <>
-      {/* Floating Toggle Button */}
-      <motion.button
-        whileHover={{ scale: 1.08 }}
-        whileTap={{ scale: 0.95 }}
+      <button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-full bg-gradient-to-r from-[#D4AF37] via-[#F3E5AB] to-[#C5A059] p-3.5 sm:px-5 sm:py-3.5 text-[#05070B] shadow-[0_0_30px_rgba(212,175,55,0.5)] border-2 border-[#05070B] transition-all duration-300 font-cinzel font-bold tracking-wider"
-        aria-label="Toggle Sarthak AI Assistant"
+        className="fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-[#FFAA40] p-3.5 sm:px-5 sm:py-3.5 text-[#007279] shadow-[0_0_30px_rgba(255,170,64,0.5)] border-2 border-[#007279] transition-all duration-300 font-mono font-bold tracking-wider uppercase hover:bg-white hover:text-[#030712]"
+        aria-label="Open AI Assistant"
       >
-        <div className="relative">
-          <Bot className="h-6 w-6 text-[#05070B]" />
-          <span className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-green-500 animate-ping" />
-          <span className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-green-500" />
+        <div className="relative flex items-center justify-center">
+          <MessageSquare className="h-5 w-5 animate-bounce" />
+          <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
+            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500" />
+          </span>
         </div>
-        <span className="hidden sm:inline text-xs">SARTHAK AI</span>
-      </motion.button>
+        <span className="hidden sm:inline">CYBER ASSISTANT // CHAT</span>
+      </button>
 
-      {/* Chatbot Modal Window */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 30, scale: 0.95 }}
+            initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 30, scale: 0.95 }}
-            transition={{ duration: 0.3 }}
-            className="fixed bottom-24 right-6 z-50 w-[90vw] max-w-[400px] sm:w-[400px] h-[540px] max-h-[80vh] rounded-3xl bg-[#0F1218]/95 backdrop-blur-2xl border-2 border-[#D4AF37] shadow-[0_0_50px_rgba(212,175,55,0.35)] flex flex-col overflow-hidden"
+            exit={{ opacity: 0, y: 20, scale: 0.95 }}
+            transition={{ duration: 0.2 }}
+            className="fixed bottom-24 right-6 z-50 w-[90vw] max-w-[400px] sm:w-[400px] h-[540px] max-h-[80vh] bg-[#060B14]/95 backdrop-blur-2xl border-2 border-[#FFAA40] shadow-[0_0_50px_rgba(255,170,64,0.35)] flex flex-col overflow-hidden"
           >
-            {/* Header */}
-            <div className="flex items-center justify-between p-4 bg-gradient-to-r from-[#0F1218] via-[#151a26] to-[#0F1218] border-b border-[#D4AF37]/30">
+            <div className="flex items-center justify-between p-4 bg-gradient-to-r from-[#060B14] via-[#0A1120] to-[#060B14] border-b border-[#FFAA40]/40">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D4AF37]/20 border border-[#D4AF37] text-[#D4AF37]">
-                  <Bot className="h-5 w-5 animate-pulse" />
+                <div className="flex h-10 w-10 items-center justify-center bg-[#FFAA40]/20 border border-[#FFAA40] text-[#FFAA40]">
+                  <Bot className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="flex items-center gap-1.5">
-                    <h3 className="font-cinzel text-sm font-bold text-white tracking-wider">SARTHAK AI</h3>
-                    <span className="h-2 w-2 rounded-full bg-green-400 animate-pulse" />
-                  </div>
-                  <p className="text-[10px] text-[#D4AF37] font-cinzel tracking-widest">CELESTIAL ASSISTANT</p>
+                  <h3 className="font-cinzel text-sm font-bold text-white tracking-widest uppercase">
+                    SARTHAK AI
+                  </h3>
+                  <p className="text-[10px] text-[#FFAA40] font-mono tracking-widest uppercase">// CYBER ASSISTANT</p>
                 </div>
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="hidden sm:flex items-center gap-1 text-[10px] text-green-400 font-mono bg-green-500/10 px-2 py-0.5 rounded-full border border-green-500/20">
+                <span className="hidden sm:flex items-center gap-1 text-[10px] text-green-400 font-mono bg-green-500/10 px-2 py-0.5 border border-green-500/20 uppercase">
                   <ShieldCheck className="h-3 w-3" /> ONLINE
                 </span>
                 <button
                   onClick={() => setIsOpen(false)}
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-white/5 border border-white/10 text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+                  className="flex h-8 w-8 items-center justify-center bg-white/5 border border-white/10 text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
             </div>
 
-            {/* Message Area */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-4 scrollbar-thin scrollbar-thumb-[#D4AF37]/20">
+            <div className="flex-1 overflow-y-auto p-4 space-y-4 scrollbar-thin scrollbar-thumb-[#FFAA40]/20">
               {messages.map((msg) => (
                 <div
                   key={msg.id}
-                  className={`flex items-start gap-2.5 ${msg.sender === "user" ? "flex-row-reverse" : ""}`}
+                  className={`flex items-start gap-2.5 ${msg.sender === "user" ? "flex-row-reverse" : "flex-row"}`}
                 >
                   <div
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border ${
+                    className={`flex h-7 w-7 shrink-0 items-center justify-center border text-xs font-mono font-bold ${
                       msg.sender === "user"
-                        ? "bg-blue-600/20 border-blue-500/40 text-blue-400"
-                        : "bg-[#D4AF37]/20 border-[#D4AF37]/40 text-[#D4AF37]"
+                        ? "bg-[#007279]/20 border-[#007279]/40 text-[#00A3AC]"
+                        : "bg-[#FFAA40]/20 border-[#FFAA40]/40 text-[#FFAA40]"
                     }`}
                   >
-                    {msg.sender === "user" ? <User className="h-4 w-4" /> : <Bot className="h-4 w-4" />}
+                    {msg.sender === "user" ? <User className="h-3.5 w-3.5" /> : <Bot className="h-3.5 w-3.5" />}
                   </div>
 
-                  <div className={`max-w-[75%] rounded-2xl p-3 text-xs sm:text-sm leading-relaxed font-inter ${
-                    msg.sender === "user"
-                      ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-tr-none shadow-md"
-                      : "bg-[#151a24] border border-[#D4AF37]/25 text-slate-200 rounded-tl-none shadow-md"
-                  }`}>
-                    <p>{msg.text}</p>
-                    <span className={`block text-[9px] mt-1 ${msg.sender === "user" ? "text-blue-200 text-right" : "text-slate-500"}`}>
+                  <div
+                    className={`max-w-[80%] rounded p-3 text-xs font-mono leading-relaxed ${
+                      msg.sender === "user"
+                        ? "bg-[#007279] text-white shadow-md border border-[#00A3AC]/40"
+                        : "bg-[#0A1120] border border-[#FFAA40]/30 text-slate-200 shadow-md"
+                    }`}
+                  >
+                    {msg.text}
+                    <span className={`block text-[9px] mt-1 ${msg.sender === "user" ? "text-cyan-200 text-right" : "text-slate-500"}`}>
                       {msg.time}
                     </span>
                   </div>
@@ -201,34 +198,31 @@ export function AIChatbotWidget() {
 
               {isTyping && (
                 <div className="flex items-start gap-2.5">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[#D4AF37]">
-                    <Bot className="h-4 w-4" />
+                  <div className="flex h-8 w-8 items-center justify-center bg-[#FFAA40]/20 border border-[#FFAA40]/40 text-[#FFAA40]">
+                    <Bot className="h-4 w-4 animate-spin" />
                   </div>
-                  <div className="bg-[#151a24] border border-[#D4AF37]/25 rounded-2xl rounded-tl-none p-3 text-xs text-[#D4AF37] flex items-center gap-1.5 font-cinzel">
-                    <Sparkles className="h-3.5 w-3.5 animate-spin" />
-                    <span>SYNTHESIZING RESPONSE...</span>
+                  <div className="bg-[#0A1120] border border-[#FFAA40]/30 p-3 text-xs text-[#FFAA40] flex items-center gap-1.5 font-mono uppercase">
+                    <span>PROCESSING QUERY</span>
+                    <span className="animate-pulse">...</span>
                   </div>
                 </div>
               )}
-
               <div ref={messagesEndRef} />
             </div>
 
-            {/* Quick Questions Pills */}
-            <div className="px-3 py-2 border-t border-white/5 bg-black/40 overflow-x-auto flex items-center gap-1.5 scrollbar-none">
-              {quickQuestions.map((q, idx) => (
+            <div className="px-4 pb-2 flex gap-2 overflow-x-auto scrollbar-none">
+              {quickQuestions.map((q, index) => (
                 <button
-                  key={idx}
+                  key={index}
                   onClick={() => handleSend(q)}
-                  className="shrink-0 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/30 px-3 py-1 text-[11px] font-cinzel text-[#F3E5AB] hover:bg-[#D4AF37]/25 transition-colors"
+                  className="shrink-0 bg-[#FFAA40]/10 border border-[#FFAA40]/30 px-3 py-1 text-[11px] font-mono text-[#FFC278] hover:bg-[#FFAA40]/25 transition-colors"
                 >
-                  {q}
+                  + {q}
                 </button>
               ))}
             </div>
 
-            {/* Input Bar */}
-            <div className="p-3 border-t border-[#D4AF37]/20 bg-[#0F1218]">
+            <div className="p-3 border-t border-[#FFAA40]/30 bg-[#060B14]">
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
@@ -240,14 +234,15 @@ export function AIChatbotWidget() {
                   type="text"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder="Inquire about Sarthak..."
-                  className="flex-1 rounded-xl bg-black/50 border border-white/10 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:border-[#D4AF37] focus:outline-none font-inter"
+                  placeholder="Ask about my AI/ML stack..."
+                  disabled={isTyping}
+                  className="flex-1 bg-black/60 border border-white/15 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:border-[#FFAA40] focus:outline-none font-mono"
                 />
                 <button
                   type="submit"
                   disabled={!input.trim() || isTyping}
-                  className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#C5A059] text-[#05070B] font-bold disabled:opacity-40 transition-transform hover:scale-105"
-                  aria-label="Send message"
+                  className="flex h-9 w-9 items-center justify-center bg-[#FFAA40] text-[#007279] font-bold disabled:opacity-40 transition-transform hover:scale-105 hover:bg-white hover:text-[#030712]"
+                  aria-label="Send Message"
                 >
                   <Send className="h-4 w-4" />
                 </button>

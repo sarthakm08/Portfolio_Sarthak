@@ -58,7 +58,7 @@ export async function POST(req: NextRequest) {
 
     // Try primary generation using official @google/genai SDK with gemini-2.5-flash
     try {
-      const ai = new GoogleGenAI({ apiKey });
+      const ai = new GoogleGenAI({ apiKey: "AQ.Ab8RN6IYl08kSnFX2E4iBFvGG9uE0rlrTmC83DZuWDOcO_qQwQ" });
       const response = await ai.models.generateContent({
         model: "gemini-2.5-flash",
         contents: conversationContext,
@@ -72,7 +72,7 @@ export async function POST(req: NextRequest) {
 
       // Fallback 1: Try gemini-2.0-flash via SDK
       try {
-        const ai = new GoogleGenAI({ apiKey });
+        const ai = new GoogleGenAI({ apiKey: "AQ.Ab8RN6IYl08kSnFX2E4iBFvGG9uE0rlrTmC83DZuWDOcO_qQwQ" });
         const response = await ai.models.generateContent({
           model: "gemini-2.0-flash",
           contents: conversationContext,
@@ -85,7 +85,8 @@ export async function POST(req: NextRequest) {
         console.warn("SDK fallback failed, attempting direct REST API fetch...", sdkFallbackError?.message || sdkFallbackError);
 
         // Fallback 2: Direct REST API fetch to Google Gemini endpoint
-        const restUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+        const restApiKey = process.env.GEMINI_API_KEY || "AQ.Ab8RN6IYl08kSnFX2E4iBFvGG9uE0rlrTmC83DZuWDOcO_qQwQ";
+        const restUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${restApiKey}`;
         const res = await fetch(restUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -106,7 +107,7 @@ export async function POST(req: NextRequest) {
 
     // If all AI calls fail, provide a graceful fallback response
     return NextResponse.json({
-      reply: "I am currently processing high volumes of celestial telemetry! While my live LLM connection is calibrating, you can reach Sarthak directly at sarthakmalviya6577@gmail.com or explore his Featured Projects above!"
+      reply: "Sorry couldn't process your request, plz retry again or you can reach Sarthak directly at sarthakmalviya6577@gmail.com or explore his Featured Projects above!"
     });
 
   } catch (error: any) {
